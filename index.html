@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Joshua's Perseverance Quest</title>
+<link rel="manifest" href="manifest.json">
+<style>
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,Arial;background:#4da3ff;color:#fff;display:flex;justify-content:center;align-items:center;height:100vh}
+.card{background:#ffffff22;backdrop-filter:blur(8px);padding:28px;border-radius:24px;width:min(90vw,650px);text-align:center}
+h1{margin:0 0 10px}
+#stars{font-size:58px;margin:20px}
+button{font-size:28px;padding:18px 28px;border:0;border-radius:18px;cursor:pointer}
+#btn{background:#ffd54a}
+#msg{margin:18px;font-size:24px;min-height:60px}
+#reward{display:none}
+.small{font-size:18px;opacity:.9}
+</style></head>
+<body><div class="card">
+<h1>🌟 Joshua's Perseverance Quest 🌟</h1>
+<div id="stars"></div>
+<button id="btn">💪 I Kept Going!</button>
+<div id="msg"></div>
+<div id="reward">
+<h2>🏆 REWARD WON! 🏆</h2>
+<p>Go and see Mum or Dad to claim your reward.</p>
+<button onclick="resetGame()">Parent Reset</button>
+</div>
+<p class="small">Lifetime Stars: <span id="life"></span></p>
+</div>
+<script>
+let count=+localStorage.count||0;
+let life=+localStorage.life||0;
+const msgs=[
+"You kept going!","Brilliant perseverance!","Great determination!",
+"You didn't give up!","Your brain grows when you stick with hard things!"
+];
+function draw(){
+stars.textContent="⭐".repeat(count)+"☆".repeat(5-count);
+lifeEl.textContent=life;
+reward.style.display=count>=5?"block":"none";
+btn.style.display=count>=5?"none":"inline-block";
+}
+const stars=document.getElementById('stars');
+const btn=document.getElementById('btn');
+const reward=document.getElementById('reward');
+const msg=document.getElementById('msg');
+const lifeEl=document.getElementById('life');
+btn.onclick=()=>{
+ if(count<5){
+   count++; life++;
+   localStorage.count=count; localStorage.life=life;
+   msg.textContent=msgs[Math.floor(Math.random()*msgs.length)];
+   if(count===5){msg.textContent="🎉 Amazing, Joshua! You showed real perseverance!";}
+   draw();
+ }
+}
+function resetGame(){
+ if(prompt("Parent code")!=="1983") return;
+ count=0; localStorage.count=0; msg.textContent="";
+ draw();
+}
+draw();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}
+</script>
+</body></html>
